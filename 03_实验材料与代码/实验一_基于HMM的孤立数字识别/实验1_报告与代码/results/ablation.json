@@ -1,0 +1,152 @@
+{
+  "no_vad_ncomp4": {
+    "use_vad": false,
+    "n_comp": 4,
+    "cmvn": false,
+    "accuracy": 0.6,
+    "n_correct": 12,
+    "errors": [
+      [
+        "9_0.wav",
+        0,
+        5
+      ],
+      [
+        "9_2.wav",
+        2,
+        5
+      ],
+      [
+        "9_6.wav",
+        6,
+        8
+      ],
+      [
+        "9_7.wav",
+        7,
+        9
+      ],
+      [
+        "9_9.wav",
+        9,
+        5
+      ],
+      [
+        "10_0.wav",
+        0,
+        3
+      ],
+      [
+        "10_2.wav",
+        2,
+        8
+      ],
+      [
+        "10_7.wav",
+        7,
+        6
+      ]
+    ]
+  },
+  "vad_ncomp3": {
+    "use_vad": true,
+    "n_comp": 3,
+    "cmvn": false,
+    "accuracy": 0.8,
+    "n_correct": 16,
+    "errors": [
+      [
+        "9_1.wav",
+        1,
+        5
+      ],
+      [
+        "9_3.wav",
+        3,
+        0
+      ],
+      [
+        "9_7.wav",
+        7,
+        5
+      ],
+      [
+        "9_9.wav",
+        9,
+        5
+      ]
+    ]
+  },
+  "vad_ncomp5": {
+    "use_vad": true,
+    "n_comp": 5,
+    "cmvn": false,
+    "accuracy": 0.8,
+    "n_correct": 16,
+    "errors": [
+      [
+        "9_2.wav",
+        2,
+        0
+      ],
+      [
+        "9_3.wav",
+        3,
+        6
+      ],
+      [
+        "9_8.wav",
+        8,
+        6
+      ],
+      [
+        "10_2.wav",
+        2,
+        5
+      ]
+    ]
+  },
+  "vad_ncomp6": {
+    "use_vad": true,
+    "n_comp": 6,
+    "cmvn": false,
+    "accuracy": 0.9,
+    "n_correct": 18,
+    "errors": [
+      [
+        "9_7.wav",
+        7,
+        9
+      ],
+      [
+        "9_8.wav",
+        8,
+        6
+      ]
+    ]
+  },
+  "vad_ncomp4_cmvn": {
+    "use_vad": true,
+    "n_comp": 4,
+    "cmvn": true,
+    "accuracy": 0.85,
+    "n_correct": 17,
+    "errors": [
+      [
+        "9_2.wav",
+        2,
+        7
+      ],
+      [
+        "9_8.wav",
+        8,
+        7
+      ],
+      [
+        "10_2.wav",
+        2,
+        8
+      ]
+    ]
+  }
+}

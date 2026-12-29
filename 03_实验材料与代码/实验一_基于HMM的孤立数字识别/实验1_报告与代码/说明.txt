@@ -1,0 +1,44 @@
+语音信号处理 实验一：基于隐马尔可夫模型的孤立数字识别
+============================================================
+
+一、文件说明
+
+1. 语音信号处理实验1_实验报告.docx
+   实验报告正文（Word 可编辑），包含实验目的与原理、实验流程、识别结果（表 1、图 1）、对照实验（表 2）以及三个实验分析问题的简要回答。
+2. 语音信号处理实验1_实验报告.pdf
+   报告 PDF 预览版，内容与 Word 版一致。
+3. exp1_hmm_isolated_word.py
+   完整可运行实验代码：VAD（峰值帧能量 -25 dB）+ 13 维 MFCC（16 kHz）+ GaussianHMM（n_comp=4，多序列 lengths 训练）+ 最大似然判决。
+4. figures/
+   报告中的 4 张图（PNG）：
+   - fig1_mfcc_compare.png   数字 7 的两个样本（1_7 / 8_7）波形与 MFCC 对比
+   - fig2_confusion_matrix.png 10×10 混淆矩阵
+   - fig3_error_scores.png   4 个误识样本在 10 个 HMM 上的逐帧平均对数似然
+   - fig4_error_compare.png  误识样本 9_9 与 10_9、9_5 的波形与 MFCC 对比
+5. results/
+   - results_main.json     主实验完整结果（识别率、混淆矩阵、20 条测试样本逐条得分）
+   - confusion_matrix.csv  10×10 混淆矩阵（表格）
+   - predictions.csv       20 条测试样本的识别明细
+   - vad_stats.json        100 条语音的 VAD 统计（有效时长、静音占比）
+   - ablation.json         对照实验（无 VAD、n_comp=3~6、CMVN）
+   - error_analysis.json   误识样本的逐帧得分、LPC 共振峰、频谱质心、DTW 等分析数据
+
+二、运行方法
+
+环境：Python 3.10+，依赖 numpy、scipy、python_speech_features、hmmlearn、matplotlib。
+若仅复现主实验结果：
+
+    python exp1_hmm_isolated_word.py --wav_dir "..\all_wav"
+
+如需同时复现对照实验：
+
+    python exp1_hmm_isolated_word.py --wav_dir "..\all_wav" --ablation
+
+脚本会在自身目录下生成 results/ 并打印识别率与混淆矩阵。
+
+三、主要结果
+
+- 主实验（VAD + 13 维 MFCC + GaussianHMM，n_comp=4）：识别率 80.0%（16/20）。
+- 10 号说话人 10/10 全部正确；9 号说话人 6/10，4 个误识为：
+  9_2.wav（2→0）、9_3.wav（3→0）、9_8.wav（8→6）、9_9.wav（9→5）。
+- 对照实验：无 VAD 60.0%；n_comp=3/4/5 均为 80.0%；n_comp=6 为 90.0%；n_comp=4 + CMVN 为 85.0%。

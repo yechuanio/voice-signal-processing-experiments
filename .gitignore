@@ -16,3 +16,6 @@ Thumbs.db
 desktop.ini
 .vscode/
 .idea/
+
+# 本地打包下载目录
+01_最新提交版_A4/打包下载/
